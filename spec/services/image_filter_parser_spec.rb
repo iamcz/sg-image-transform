@@ -58,5 +58,13 @@ RSpec.describe ImageFilterParser do
     it "raises InvalidFilter for invalid hex color" do
       expect { described_class.parse("background=#xyz") }.to raise_error(ImageFilterParser::InvalidFilter)
     end
+
+    it "raises InvalidFilter for 4-digit hex color" do
+      expect { described_class.parse("background=#abcd") }.to raise_error(ImageFilterParser::InvalidFilter)
+    end
+
+    it "raises InvalidFilter for 5-digit hex color" do
+      expect { described_class.parse("background=#abcde") }.to raise_error(ImageFilterParser::InvalidFilter)
+    end
   end
 end

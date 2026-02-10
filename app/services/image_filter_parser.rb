@@ -15,7 +15,7 @@ class ImageFilterParser
       case key
       when "background"
         color = value.start_with?("#") ? value : "##{value}"
-        raise InvalidFilter, "Invalid background color: #{value}" unless color.match?(/\A#[0-9a-fA-F]{3,6}\z/)
+        raise InvalidFilter, "Invalid background color: #{value}" unless color.match?(/\A#(?:[0-9a-fA-F]{3}){1,2}\z/)
         filters[:background] = color
       when "width"
         width = value.to_i

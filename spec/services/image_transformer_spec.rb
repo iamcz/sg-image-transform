@@ -2,7 +2,7 @@ require "rails_helper"
 require "vips"
 
 RSpec.describe ImageTransformer do
-  let(:source_path) { Rails.root.join("spec/fixtures/files/test_image.png").to_s }
+  let(:source_path) { Rails.root.join("spec/fixtures/files/J71447_1.png").to_s }
 
   after do
     @result&.close!
@@ -24,7 +24,7 @@ RSpec.describe ImageTransformer do
     it "maintains aspect ratio when resizing" do
       @result = described_class.call(source_path, width: 100)
       image = Vips::Image.new_from_file(@result.path)
-      expect(image.height).to eq(75) # 200x150 -> 100x75
+      expect(image.height).to eq(60) # 2000x1200 -> 100x60
     end
 
     it "converts format to jpg" do
